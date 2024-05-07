@@ -197,3 +197,29 @@ De list ID en user ID zijn op dit moment nog hardcoded, omdat er op mijn pagina 
 
 Ten slotte is het dan de bedoeling dat het de response uit Directus mee teruggeeft als response van deze route, maar dit heb ik nog niet werkend gekregen.
 
+# Images
+
+Op mijn pagina gebruik ik in mijn card elementen bij ieder huis een foto van het huis zelf. Om ervoor te zorgen dat deze foto's goed geoptimaliseerd zijn heb ik in mijn HTML code een `<picture>` element gebruikt. Hiermee heb ik ervoor gezorgd dat alle foto's in AVIF formaat geladen worden als dit ondersteund wordt door de browser, anders in WebP en als fallback in een standaard JPG formaat als deze beiden niet ondersteund worden.
+
+De code die ik hiervoor gebruikt heb ziet er zo uit:
+
+```html
+<picture>
+  <source
+    srcset="https://fdnd-agency.directus.app/assets/<%= house.poster_image.id %>?format=avif"
+    type="image/avif"
+  />
+  <source
+    srcset="https://fdnd-agency.directus.app/assets/<%= house.poster_image.id %>?format=webp"
+    type="image/webp"
+  />
+  <img
+    src="https://fdnd-agency.directus.app/assets/<%= house.poster_image.id %>"
+    alt="<%= house.title %>"
+    height="<%= house.poster_image.height %>"
+    width="<%= house.poster_image.width %>"
+  />
+</picture>
+```
+
+Hierover is meer te lezen op de `Testen` pagina van mijn wiki
