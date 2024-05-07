@@ -199,7 +199,7 @@ Ten slotte is het dan de bedoeling dat het de response uit Directus mee teruggee
 
 # Images
 
-Op mijn pagina gebruik ik in mijn card elementen bij ieder huis een foto van het huis zelf. Om ervoor te zorgen dat deze foto's goed geoptimaliseerd zijn heb ik in mijn HTML code een `<picture>` element gebruikt. Hiermee heb ik ervoor gezorgd dat alle foto's in AVIF formaat geladen worden als dit ondersteund wordt door de browser, anders in WebP en als fallback in een standaard JPG formaat als deze beiden niet ondersteund worden.
+Op mijn pagina gebruik ik in mijn card elementen bij ieder huis een foto van het huis zelf. Om ervoor te zorgen dat deze foto's goed geoptimaliseerd zijn heb ik in mijn HTML code een `<picture>` element gebruikt. Hiermee heb ik ervoor gezorgd dat alle foto's in AVIF formaat geladen worden als dit ondersteund wordt door de browser, anders in WebP en als fallback in een standaard JPG formaat als deze beiden niet ondersteund worden. Daarnaast heb ik iedere foto (waaronder ook de iconen in mijn navigatie bijvoorbeeld) een width en height attribuut meegegeven, om zo de Layout Shift op mijn pagina te verminderen.
 
 De code die ik hiervoor gebruikt heb ziet er zo uit:
 
